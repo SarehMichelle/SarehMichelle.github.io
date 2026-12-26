@@ -268,7 +268,7 @@ html:not(.js) .hero-line path{stroke-dashoffset:0}
 .principles p{color:var(--ink-soft)}
 
 /* Reels to Reservations: channel matrix, bullseye, crosshair */
-.r2r-intro h1{max-width:none}
+.r2r-intro h1{max-width:24ch}
 .punch{font-family:var(--serif);font-style:italic;font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.25;color:var(--ocean);font-weight:420;max-width:34ch;text-wrap:balance}
 .r2r-intro .punch{margin:.7em 0}
 .punch--after{margin:clamp(32px,5vw,56px) 0 0}
