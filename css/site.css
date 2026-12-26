@@ -115,7 +115,7 @@ ul,ol{margin:0;padding:0}
 .site-header.on-film{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;position:absolute;left:0;right:0}
 .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}
 .brand{display:block;flex:none}
-.brand img{height:42px;width:auto}
+.brand img{height:48px;width:auto}
 .brand .rev{display:none}
 .on-film .brand .std{display:none}.on-film .brand .rev{display:block}
 .nav{display:flex;align-items:center;gap:clamp(14px,2vw,30px)}
@@ -141,9 +141,9 @@ ul,ol{margin:0;padding:0}
   .nav .socials{margin:8px 0 0;gap:8px}
   .nav .socials a{width:44px;height:44px;padding:0;background:var(--sage-light)}
   .nav .btn,.on-film .nav .btn{margin-top:14px;background:var(--terracotta);color:var(--sand)!important}
-  .brand img{height:36px}
+  .brand img{height:44px}
 }
-@media (max-width:400px){.brand img{height:30px}}
+@media (max-width:400px){.brand img{height:40px}}
 
 /* Film hero */
 .hero-film{position:relative;min-height:min(92svh,860px);display:flex;align-items:flex-end;background:var(--forest);color:var(--sand);overflow:hidden;isolation:isolate}
@@ -159,18 +159,6 @@ ul,ol{margin:0;padding:0}
 .hero-film .lead{color:rgba(239,230,214,.86);max-width:52ch;font-size:clamp(1.05rem,1.5vw,1.3rem)}
 .hero-film .place{display:block;font-size:1rem;font-weight:500;color:rgba(239,230,214,.86);margin-bottom:18px}
 .hero-film .actions{margin-top:30px}
-/* Fine line illustration over the film, drawn once on load: a ridge line and the horizon */
-.hero-line{position:absolute;z-index:2;left:0;right:0;bottom:0;width:100%;height:clamp(80px,9vw,130px);pointer-events:none;opacity:.85}
-.hero-line path{fill:none;stroke:var(--sand);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1600;stroke-dashoffset:1600}
-.js .hero-line.is-drawing path{animation:draw 2.4s cubic-bezier(.4,0,.2,1) forwards}
-.js .hero-line.is-drawing path:nth-child(2){animation-delay:.5s}
-@keyframes draw{to{stroke-dashoffset:0}}
-.hero-reveal>*{opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s ease}
-.hero-reveal.is-in>*{opacity:1;transform:none}
-.hero-reveal.is-in>*:nth-child(2){transition-delay:.15s}.hero-reveal.is-in>*:nth-child(3){transition-delay:.3s}.hero-reveal.is-in>*:nth-child(4){transition-delay:.45s}
-.no-js .hero-reveal>*,.hero-reveal.is-in>*{opacity:1}
-html:not(.js) .hero-reveal>*{opacity:1;transform:none}
-html:not(.js) .hero-line path{stroke-dashoffset:0}
 .hero-film .scroll-hint{display:none}
 @media (max-width:700px){.hero-film .scroll-hint{display:none}.hero-film{min-height:min(88svh,760px)}}
 
@@ -193,7 +181,6 @@ html:not(.js) .hero-line path{stroke-dashoffset:0}
 .frame{border-radius:var(--r-frame);overflow:hidden;background:var(--sage-light)}
 .frame img,.frame video{width:100%;height:100%;object-fit:cover}
 .frame--4x5{aspect-ratio:4/5}.frame--16x9{aspect-ratio:16/9}.frame--3x2{aspect-ratio:3/2}.frame--9x16{aspect-ratio:9/16}
-.cutout{clip-path:polygon(0 24%,30% 6%,52% 15%,78% 0,100% 12%,100% 100%,0 100%);border-radius:0 0 var(--r-frame) var(--r-frame)}
 .caption{font-size:.875rem;line-height:1.5;color:var(--ink-soft);margin:12px 0 0}
 
 /* Portfolio grid */
@@ -473,7 +460,7 @@ html:not(.js) .hero-line path{stroke-dashoffset:0}
 .site-footer a:hover{text-decoration:underline;text-underline-offset:4px}
 .footer-grid{display:grid;gap:40px;grid-template-columns:1fr}
 @media (min-width:860px){.footer-grid{grid-template-columns:5fr 3fr 3fr 3fr}}
-.footer-grid img{height:44px;width:auto;margin-bottom:20px}
+.footer-grid img{height:56px;width:auto;margin-bottom:20px}
 .footer-grid h2{font-family:var(--sans);font-style:normal;font-size:.95rem;font-weight:600;color:var(--sage-light);margin-bottom:14px}
 .footer-grid ul{list-style:none;display:grid;gap:10px}
 .footer-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;margin-top:56px;padding-top:24px;box-shadow:0 -1px 0 rgba(239,230,214,.14);font-size:var(--fs-small)}
@@ -652,3 +639,60 @@ html:not(.js) .hero-line path{stroke-dashoffset:0}
   .tile--feature .tile-info{right:52%;top:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,4vw,56px)}
   .tile--feature .tile-campaign{font-size:clamp(1.6rem,3vw,2.5rem)}
 }
+
+/* ==========================================================================
+   The O: temporary logo (Four horizons), its scenes and motion.
+   Logo files live in img/brand (see the note there). Scenes are inline SVG.
+   Everything is visible and still by default; js/site.js only adds movement.
+   ========================================================================== */
+
+/* The swell: water along the bottom of the home photo and the top of every footer */
+.swell{position:absolute;z-index:2;left:0;right:0;bottom:-1px;height:clamp(52px,7vw,92px);overflow:hidden;pointer-events:none}
+.swell i{position:absolute;left:0;bottom:0;height:100%;background-repeat:repeat-x;background-size:var(--l) 100%;width:calc(100% + var(--l));animation:swell var(--t) linear infinite paused}
+.swell i:nth-child(1){--l:620px;--t:21s;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='620' height='90' viewBox='0 0 620 90' preserveAspectRatio='none'%3E%3Cpath fill='%23858F7C' d='M0 46C186 46 174 12 322 12S434 46 620 46V90H0Z'/%3E%3C/svg%3E")}
+.swell i:nth-child(2){--l:520px;--t:16s;animation-direction:reverse;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='90' viewBox='0 0 520 90' preserveAspectRatio='none'%3E%3Cpath fill='%233F5136' d='M0 62C156 62 146 28 270 28S364 62 520 62V90H0Z'/%3E%3C/svg%3E")}
+.swell i:nth-child(3){--l:680px;--t:12s;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='680' height='90' viewBox='0 0 680 90' preserveAspectRatio='none'%3E%3Cpath fill='%23EFE6D6' d='M0 80C204 80 190 50 354 50S476 80 680 80V90H0Z'/%3E%3C/svg%3E")}
+.site-footer{position:relative}
+.swell--footer{bottom:calc(100% - 1px);height:clamp(34px,4.4vw,56px)}
+.swell--footer i:nth-child(1){--l:620px;--t:22s;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='620' height='90' viewBox='0 0 620 90' preserveAspectRatio='none'%3E%3Cpath fill='%23858F7C' d='M0 60C186 60 174 14 322 14S434 60 620 60V90H0Z'/%3E%3C/svg%3E")}
+.swell--footer i:nth-child(2){--l:520px;--t:15s;animation-direction:reverse;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='90' viewBox='0 0 520 90' preserveAspectRatio='none'%3E%3Cpath fill='%233F5136' d='M0 84C156 84 146 40 270 40S364 84 520 84V90H0Z'/%3E%3C/svg%3E")}
+.swell.is-moving i{animation-play-state:running}
+@keyframes swell{to{transform:translateX(calc(var(--l) * -1))}}
+
+/* Scenes seen through the O: one per service, so each keeps its meaning across the site */
+.scene{display:block;width:100%;height:auto}
+.scene-mark{display:block;width:clamp(84px,9vw,108px);margin-bottom:20px}
+.page-intro .scene-mark{margin-top:6px}
+.scene-links{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 20px;margin-top:32px;max-width:620px}
+.scene-link{display:grid;gap:12px;justify-items:start;color:inherit;text-decoration:none}
+.scene-link .scene{max-width:112px}
+.scene-link .textlink{line-height:1.35}
+.scene-link:hover .textlink{color:var(--terracotta-dark)}
+@media (max-width:560px){.scene-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.scene .up{transition:transform 1.3s cubic-bezier(.2,.7,.2,1)}.scene .u2{transition-delay:.14s}.scene .u3{transition-delay:.28s}
+.scene .rise{transition:transform 2.6s cubic-bezier(.2,.6,.2,1) .35s}
+.scene .walk{stroke-dasharray:1 1;transition:stroke-dashoffset 2.2s ease .9s}.scene .goal{transition:opacity .6s ease 2.7s}
+.scene.is-waiting *{transition:none}
+.scene.is-waiting .up{transform:translateY(120px)}.scene.is-waiting .rise{transform:translateY(90px)}.scene.is-waiting .walk{stroke-dashoffset:1}.scene.is-waiting .goal{opacity:0}
+.scene .flick,.scene .fl2{transform-box:fill-box;transform-origin:50% 100%}
+.scene.is-moving .wv{animation:o-slide 13s linear infinite}.scene.is-moving .w2{animation-duration:10s;animation-direction:reverse}.scene.is-moving .w3{animation-duration:8s}
+.scene.is-moving .bob{animation:o-bob 7s ease-in-out infinite alternate}
+.scene.is-moving .flick{animation:o-flame 2.3s ease-in-out infinite}.scene.is-moving .fl2{animation:o-flame 1.5s ease-in-out infinite reverse}
+.scene.is-moving .tw{animation:o-star 3.6s ease-in-out infinite}.scene.is-moving .t2{animation-delay:1.2s}.scene.is-moving .t3{animation-delay:2.1s}
+@keyframes o-slide{to{transform:translateX(120px)}}
+@keyframes o-bob{from{transform:translateY(5px)}to{transform:translateY(-7px)}}
+@keyframes o-star{50%{opacity:.3}}
+@keyframes o-flame{0%,100%{transform:none}22%{transform:scale(.97,1.06) skewX(1.6deg)}48%{transform:scale(1.02,.96) skewX(-1.4deg)}74%{transform:scale(.98,1.04) skewX(-.8deg)}}
+
+/* A photo seen through the O */
+.o-photo{position:relative;width:100%;max-width:440px;aspect-ratio:1}
+.o-photo picture{position:absolute;inset:4%;border-radius:50%;overflow:hidden}
+.o-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.o-photo .o-ring{position:absolute;inset:0;width:100%;height:100%}
+
+/* The O opens onto a photo */
+.o-open{position:relative;height:clamp(420px,46vw,640px);overflow:hidden;background:var(--sand)}
+.o-open picture,.o-open img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.o-open-art{position:absolute;inset:0;width:100%;height:100%;max-width:none;visibility:hidden}
+.o-open.is-drawn .o-open-art{visibility:visible}
+.o-open.is-drawn.is-open .o-open-art{visibility:hidden}

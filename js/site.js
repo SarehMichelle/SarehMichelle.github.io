@@ -57,20 +57,40 @@
     });
   }
 
-  /* ---------- Hero: the line draws over the film, then the words come in ---------- */
-  var heroLine = document.querySelector('.hero-line'), heroCopy = document.getElementById('hero-copy');
-  if (heroLine && heroCopy) {
-    var start = function () {
-      if (reduce) { heroCopy.classList.add('is-in'); return; }
-      heroLine.classList.add('is-drawing');
-      setTimeout(function () { heroCopy.classList.add('is-in'); }, 900);
+  /* ---------- The O: scenes, swell, and the O that opens onto a photo. All of it is visible without this. ---------- */
+  if (!reduce && 'IntersectionObserver' in window) {
+    var movers = [].slice.call(document.querySelectorAll('.scene, .swell'));
+    var mio = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) en.target.classList.remove('is-waiting'); en.target.classList.toggle('is-moving', en.isIntersecting); });
+    }, { threshold: 0.05 });
+    movers.forEach(function (m) {
+      /* only scenes still below the screen get an entrance, so nothing a visitor is reading disappears */
+      if (m.classList.contains('scene') && m.getBoundingClientRect().top > window.innerHeight) m.classList.add('is-waiting');
+      mio.observe(m);
+    });
+  }
+  var oo = document.getElementById('o-open');
+  if (oo && 'IntersectionObserver' in window) {
+    var art = oo.querySelector('.o-open-art'), parts = [].slice.call(art.querySelectorAll('.part')), T = 0, going = false, prev = 0, END = 4.6;
+    var ez = function (t) { t = Math.max(0, Math.min(1, t)); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+    var paint = function () {
+      var split = reduce ? 1 : ez((T - 0.7) / 1.5), zoom = reduce ? 0 : ez((T - 1.6) / 2.8), W = oo.clientWidth, H = oo.clientHeight;
+      var small = Math.min(W, H) * 0.78 / 200, big = Math.hypot(W, H) / 112, u = small * Math.pow(big / small, zoom);
+      art.setAttribute('viewBox', [100 - W / u / 2, 100 - H / u / 2, W / u, H / u].join(' '));
+      parts.forEach(function (p, i) {
+        var m = ez(split * 1.5 - (3 - i) * 0.16);
+        if (i) p.setAttribute('transform', 'translate(0 ' + ([0, 185, 135, 85][i] * m).toFixed(1) + ')'); else p.setAttribute('opacity', (1 - m).toFixed(2));
+      });
+      oo.classList.toggle('is-open', zoom > 0.999);
     };
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
-    var heroVideo = document.querySelector('.hero-film video');
-    if (heroVideo) {
-      var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) heroVideo.play().catch(function () {}); else heroVideo.pause(); }); }, { threshold: 0.1 });
-      io.observe(heroVideo);
-    }
+    var step = function (now) { if (!going) return; T += Math.max(0, Math.min(0.05, (now - prev) / 1000)); prev = now; paint(); if (T < END) window.requestAnimationFrame(step); else going = false; };
+    paint(); oo.classList.add('is-drawn');
+    window.addEventListener('resize', paint);
+    if (!reduce) new IntersectionObserver(function (es) {
+      var r = es[es.length - 1].intersectionRatio;
+      if (r === 0) { going = false; T = 0; paint(); }                         /* closes again once it is off screen */
+      else if (r >= 0.45 && !going && T < END) { going = true; prev = window.performance.now(); window.requestAnimationFrame(step); }
+    }, { threshold: [0, 0.45, 0.6] }).observe(oo);
   }
 
   /* ---------- Reel scrollers: play in view, pause out of view, arrow buttons ---------- */
