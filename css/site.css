@@ -641,8 +641,8 @@ ul,ol{margin:0;padding:0}
 }
 
 /* ==========================================================================
-   The O: temporary logo (Four horizons), its scenes and motion.
-   Logo files live in img/brand (see the note there). Scenes are inline SVG.
+   The O: temporary logo (Four horizons), the service icons and their motion.
+   Logo files live in img/brand (see the note there). Icons are inline SVG.
    Everything is visible and still by default; js/site.js only adds movement.
    ========================================================================== */
 
@@ -659,36 +659,28 @@ ul,ol{margin:0;padding:0}
 .swell.is-moving i{animation-play-state:running}
 @keyframes swell{to{transform:translateX(calc(var(--l) * -1))}}
 
-/* Scenes seen through the O: one per service, so each keeps its meaning across the site */
-.scene{display:block;width:100%;height:auto}
-.scene-mark{display:block;width:clamp(84px,9vw,108px);margin-bottom:20px}
-.page-intro .scene-mark{margin-top:6px}
-.scene-links{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 20px;margin-top:32px;max-width:620px}
-.scene-link{display:grid;gap:12px;justify-items:start;color:inherit;text-decoration:none}
-.scene-link .scene{max-width:112px}
-.scene-link .textlink{line-height:1.35}
-.scene-link:hover .textlink{color:var(--terracotta-dark)}
-@media (max-width:560px){.scene-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.scene .up{transition:transform 1.3s cubic-bezier(.2,.7,.2,1)}.scene .u2{transition-delay:.14s}.scene .u3{transition-delay:.28s}
-.scene .rise{transition:transform 2.6s cubic-bezier(.2,.6,.2,1) .35s}
-.scene .walk{stroke-dasharray:1 1;transition:stroke-dashoffset 2.2s ease .9s}.scene .goal{transition:opacity .6s ease 2.7s}
-.scene.is-waiting *{transition:none}
-.scene.is-waiting .up{transform:translateY(120px)}.scene.is-waiting .rise{transform:translateY(90px)}.scene.is-waiting .walk{stroke-dashoffset:1}.scene.is-waiting .goal{opacity:0}
-.scene .flick,.scene .fl2{transform-box:fill-box;transform-origin:50% 100%}
-.scene.is-moving .wv{animation:o-slide 13s linear infinite}.scene.is-moving .w2{animation-duration:10s;animation-direction:reverse}.scene.is-moving .w3{animation-duration:8s}
-.scene.is-moving .bob{animation:o-bob 7s ease-in-out infinite alternate}
-.scene.is-moving .flick{animation:o-flame 2.3s ease-in-out infinite}.scene.is-moving .fl2{animation:o-flame 1.5s ease-in-out infinite reverse}
-.scene.is-moving .tw{animation:o-star 3.6s ease-in-out infinite}.scene.is-moving .t2{animation-delay:1.2s}.scene.is-moving .t3{animation-delay:2.1s}
-@keyframes o-slide{to{transform:translateX(120px)}}
-@keyframes o-bob{from{transform:translateY(5px)}to{transform:translateY(-7px)}}
-@keyframes o-star{50%{opacity:.3}}
-@keyframes o-flame{0%,100%{transform:none}22%{transform:scale(.97,1.06) skewX(1.6deg)}48%{transform:scale(1.02,.96) skewX(-1.4deg)}74%{transform:scale(.98,1.04) skewX(-.8deg)}}
-
-/* A photo seen through the O */
-.o-photo{position:relative;width:100%;max-width:440px;aspect-ratio:1}
-.o-photo picture{position:absolute;inset:4%;border-radius:50%;overflow:hidden}
-.o-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
-.o-photo .o-ring{position:absolute;inset:0;width:100%;height:100%}
+/* Service icons: one per service, flat brand colours, each with one terracotta part. Same icon for the same service everywhere */
+.icon{--ia:#3F5136;--ik:#EFE6D6;display:block;width:100%;height:auto;overflow:visible}
+.icon .a{fill:var(--ia)}.icon .b{fill:#858F7C}.icon .c{fill:#CCCDC1}.icon .d{fill:#B95A33}.icon .k{fill:var(--ik)}.icon .s{fill:#EFE6D6}
+.icon .gap{stroke:#EFE6D6;stroke-width:3}.icon .out{stroke:var(--ik);stroke-width:4;paint-order:stroke}
+.icon .trail{fill:none;stroke:#B95A33;stroke-width:6;stroke-linecap:round;stroke-dasharray:.1 10}
+.icon .arm{fill:none;stroke:var(--ia);stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
+.icon .tick{fill:none;stroke:#EFE6D6;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.band--ocean .icon{--ia:#EFE6D6;--ik:#3F5136}
+.icon-mark{display:block;width:clamp(76px,8vw,96px);margin-bottom:20px}
+.page-intro .icon-mark{margin-top:6px}
+.icon-links{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 20px;margin-top:28px;max-width:640px}
+.icon-link{display:grid;gap:14px;justify-items:start;align-content:start;height:100%;padding:8px 0;color:inherit;text-decoration:none}
+.icon-link .icon{max-width:100px;transition:transform .25s ease}
+.icon-link .textlink{line-height:1.35}
+.icon-link:hover .icon{transform:translateY(-4px)}
+@media (max-width:560px){.icon-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
+/* One small movement as an icon scrolls into view: the sun comes up, the reply or the booked day lands */
+.icon .pop{transform-box:fill-box;transform-origin:50% 60%;transition:transform .55s cubic-bezier(.3,1.35,.5,1) .55s}.icon .p1{transition-delay:.3s}
+.icon .sun{transition:transform 1.2s cubic-bezier(.2,.7,.2,1) .3s}.icon .trail{transition:opacity .5s ease .25s}
+.icon.is-waiting *{transition:none}
+.icon.is-waiting .pop{transform:scale(0)}.icon.is-waiting .sun{transform:translateY(26px)}.icon.is-waiting .trail{opacity:0}
+@media (prefers-reduced-motion:reduce){.icon-link .icon,.icon-link:hover .icon{transition:none;transform:none}}
 
 /* The O opens onto a photo */
 .o-open{position:relative;height:clamp(420px,46vw,640px);overflow:hidden;background:var(--sand)}

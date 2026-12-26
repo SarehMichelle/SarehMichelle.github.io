@@ -57,15 +57,15 @@
     });
   }
 
-  /* ---------- The O: scenes, swell, and the O that opens onto a photo. All of it is visible without this. ---------- */
+  /* ---------- The O: icons, swell, and the O that opens onto a photo. All of it is visible without this. ---------- */
   if (!reduce && 'IntersectionObserver' in window) {
-    var movers = [].slice.call(document.querySelectorAll('.scene, .swell'));
+    var movers = [].slice.call(document.querySelectorAll('.icon, .swell'));
     var mio = new IntersectionObserver(function (es) {
       es.forEach(function (en) { if (en.isIntersecting) en.target.classList.remove('is-waiting'); en.target.classList.toggle('is-moving', en.isIntersecting); });
     }, { threshold: 0.05 });
     movers.forEach(function (m) {
-      /* only scenes still below the screen get an entrance, so nothing a visitor is reading disappears */
-      if (m.classList.contains('scene') && m.getBoundingClientRect().top > window.innerHeight) m.classList.add('is-waiting');
+      /* only icons still below the screen get an entrance, so nothing a visitor is reading disappears */
+      if (m.classList.contains('icon') && m.getBoundingClientRect().top > window.innerHeight) m.classList.add('is-waiting');
       mio.observe(m);
     });
   }
