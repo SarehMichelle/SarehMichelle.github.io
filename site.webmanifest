@@ -3,8 +3,8 @@
   "short_name": "OutVenture",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#F5F0E8",
-  "theme_color": "#0B2F3A",
+  "background_color": "#EFE6D6",
+  "theme_color": "#3F5136",
   "icons": [
     {
       "src": "/img/brand/outventure-icon-png-192.png",
