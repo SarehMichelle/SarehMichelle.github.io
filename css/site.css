@@ -413,7 +413,7 @@ html:not(.js) .hero-line path{stroke-dashoffset:0}
 .crumbs li+li::before{content:"/";margin-right:6px;color:rgba(44,42,37,.35)}
 .crumbs a{color:var(--ink-soft)}
 .page-intro{padding:clamp(40px,6vw,80px) 0 clamp(44px,6vw,80px)}
-.page-intro h1{max-width:18ch;margin-bottom:22px}
+.page-intro h1{max-width:24ch;margin-bottom:22px}
 .page-intro .lead{margin-bottom:0}
 .page-intro--media{padding-bottom:0}
 .page-intro--media .frame{margin-top:clamp(32px,5vw,56px);aspect-ratio:21/9;border-radius:var(--r-frame) var(--r-frame) 0 0}
