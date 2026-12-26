@@ -208,9 +208,10 @@ html:not(.js) .hero-line path{stroke-dashoffset:0}
 .tile .tile-client{display:flex;align-items:center;gap:12px;margin-bottom:8px}
 .tile .tile-client img{position:static;width:auto;height:30px;filter:brightness(0) invert(1);opacity:.9;transition:none}
 .tile .tile-client span{font-weight:560}
-.tile .tile-campaign{display:block;font-family:var(--serif);font-size:1.35rem;line-height:1.15}
+.tile .tile-campaign{display:block;text-wrap:balance;font-family:var(--serif);font-size:1.35rem;line-height:1.15}
 .tile .tile-meta{display:block;font-size:.85rem;color:var(--sage-light);margin-top:6px}
 .tile--wide{aspect-ratio:16/10}
+@media (max-width:639px){.tile--wide{aspect-ratio:1}}
 @media (min-width:1000px){.tile--wide{grid-column:span 2}}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
 .filters button{font:inherit;font-size:.92rem;font-weight:520;border:1.5px solid var(--line);background:var(--sand);color:var(--forest);padding:.5em 1em;border-radius:999px;cursor:pointer;min-height:40px}
