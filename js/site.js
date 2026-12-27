@@ -74,7 +74,7 @@
     var art = oo.querySelector('.o-open-art'), parts = [].slice.call(art.querySelectorAll('.part')), T = 0, going = false, prev = 0, END = 4.6;
     var ez = function (t) { t = Math.max(0, Math.min(1, t)); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
     var paint = function () {
-      var split = reduce ? 1 : ez((T - 0.7) / 1.5), zoom = reduce ? 0 : ez((T - 1.6) / 2.8), W = oo.clientWidth, H = oo.clientHeight;
+      var split = reduce ? 1 : ez((T - 0.7) / 1.5), zoom = reduce ? 1 : ez((T - 1.6) / 2.8), W = oo.clientWidth, H = oo.clientHeight;
       var small = Math.min(W, H) * 0.78 / 200, big = Math.hypot(W, H) / 112, u = small * Math.pow(big / small, zoom);
       art.setAttribute('viewBox', [100 - W / u / 2, 100 - H / u / 2, W / u, H / u].join(' '));
       parts.forEach(function (p, i) {
@@ -82,6 +82,7 @@
         if (i) p.setAttribute('transform', 'translate(0 ' + ([0, 185, 135, 85][i] * m).toFixed(1) + ')'); else p.setAttribute('opacity', (1 - m).toFixed(2));
       });
       oo.classList.toggle('is-open', zoom > 0.999);
+      oo.classList.toggle('is-wide', zoom > 0.2);   /* the portfolio button on the photo shows from here */
     };
     var step = function (now) { if (!going) return; T += Math.max(0, Math.min(0.05, (now - prev) / 1000)); prev = now; paint(); if (T < END) window.requestAnimationFrame(step); else going = false; };
     paint(); oo.classList.add('is-drawn');

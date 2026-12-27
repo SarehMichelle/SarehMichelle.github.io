@@ -75,8 +75,8 @@
 .svc .more{display:block;padding:8px 0 16px;color:var(--ink-soft);max-width:50ch}
 .svc .go{min-height:44px;padding:.5em 1.15em;font-size:1.0625rem}
 .svc:hover .go{background:var(--charcoal)}
-.svc .go::after{content:"";width:.5em;height:.5em;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin-left:.15em;transition:translate .25s ease}
-.svc:hover .go::after{translate:4px 0}
+.go::after{content:"";width:.5em;height:.5em;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin-left:.15em;transition:translate .25s ease}
+.svc:hover .go::after,.tile:hover .go::after,.tile:focus-visible .go::after,.o-open:hover .go::after{translate:4px 0}
 @media (max-width:480px){.svc{grid-template-columns:52px minmax(0,1fr);gap:0 14px}}
 
 /* On the trail: the founder story, told on the trail */
@@ -115,7 +115,15 @@
   .mosaic .tile:nth-child(2) img{object-position:50% 100%}
   .mosaic .tile:nth-child(3) img{object-position:50% 30%}
 }
-.after-work{background:var(--sand);padding:14px var(--gutter) 40px;text-align:right}
+/* Every photo says that it opens: an outlined button that turns orange under the pointer or on keyboard focus */
+.mosaic .go{margin-top:18px;min-height:44px;padding:.5em 1.15em;background:rgba(32,36,27,.5);transition:background-color .2s,box-shadow .2s}
+.mosaic .tile:hover .go,.mosaic .tile:focus-visible .go{background:var(--terracotta);box-shadow:none}
+.mosaic .tile:focus-visible{outline-color:var(--terracotta)}
+/* The portfolio button sits on the photo that the O opens onto, and the whole photo opens the page */
+.o-open-link{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;white-space:nowrap;min-height:56px;padding:.8em 1.7em;transition:opacity .5s,background-color .15s}
+.o-open.is-drawn:not(.is-wide) .o-open-link:not(:focus-visible){opacity:0;pointer-events:none}
+.o-open.is-open .o-open-link::before{content:"";position:absolute;inset:-100vh -100vw}
+.o-open .o-open-link:hover{background:var(--terracotta)}
 .page-home .o-open{height:clamp(440px,56vw,860px)}
 
 /* Two ways in, side by side */
