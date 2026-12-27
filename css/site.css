@@ -664,7 +664,8 @@ ul,ol{margin:0;padding:0}
 .icon .a{fill:var(--ia)}.icon .b{fill:#858F7C}.icon .c{fill:#CCCDC1}.icon .d{fill:#B95A33}.icon .k{fill:var(--ik)}.icon .s{fill:#EFE6D6}
 .icon .gap{stroke:#EFE6D6;stroke-width:3}.icon .out{stroke:var(--ik);stroke-width:4;paint-order:stroke}
 .icon .trail{fill:none;stroke:#B95A33;stroke-width:6;stroke-linecap:round;stroke-dasharray:.1 10}
-.icon .arm{fill:none;stroke:var(--ia);stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
+.icon .leg{fill:none;stroke:var(--ia);stroke-width:7;stroke-linecap:round}
+.icon .f{fill:#3F5136}.icon .ln{stroke:#EFE6D6;stroke-width:2.6;paint-order:stroke}.icon .sm{fill:none;stroke:#3F5136;stroke-width:1.8;stroke-linecap:round}
 .icon .tick{fill:none;stroke:#EFE6D6;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
 .band--ocean .icon{--ia:#EFE6D6;--ik:#3F5136}
 .icon-mark{display:block;width:clamp(76px,8vw,96px);margin-bottom:20px}
