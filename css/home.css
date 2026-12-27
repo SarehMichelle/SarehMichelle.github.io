@@ -20,6 +20,10 @@
 .page-home .hero-film{min-height:max(520px,calc(100svh - 128px));max-height:1100px}
 .page-home .hero-film .shade{background:linear-gradient(to top,rgba(32,36,27,.6) 0%,rgba(32,36,27,.22) 40%,rgba(32,36,27,0) 68%),linear-gradient(to bottom,rgba(32,36,27,.5),rgba(32,36,27,0) 170px),linear-gradient(to right,rgba(32,36,27,.66),rgba(32,36,27,0) 66%)}
 .page-home .site-header .wrap{max-width:none}
+/* Once the first quote button scrolls away, the menu bar follows with its own */
+.page-home .site-header.is-following{position:fixed;left:0;right:0;animation:bar-in .28s ease-out}
+.page-home .site-header.is-following .nav.is-open{max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto}
+@keyframes bar-in{from{transform:translateY(-100%)}}
 .page-home .hero-film .wrap{max-width:none;padding-bottom:clamp(92px,9.5vw,150px)}
 .page-home .hero-film h1{font-size:clamp(2.5rem,5.5vw,5.4rem);line-height:1.02;max-width:13ch;margin-bottom:20px}
 .page-home .hero-film .foot{display:grid;gap:24px}

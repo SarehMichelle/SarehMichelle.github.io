@@ -158,6 +158,9 @@
       [].forEach.call(billing.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
       [].forEach.call(document.querySelectorAll('[data-price-' + plan + ']'), function (el) { el.textContent = el.getAttribute('data-price-' + plan); });
       [].forEach.call(document.querySelectorAll('[data-per-' + plan + ']'), function (el) { el.textContent = el.getAttribute('data-per-' + plan); });
+      [].forEach.call(document.querySelectorAll('.tier a[href*="package="]'), function (a) {
+        var h = a.getAttribute('href').replace('&billing=monthly', ''); a.setAttribute('href', plan === 'standard' ? h + '&billing=monthly' : h);
+      });
       track('pricing_toggle', { billing: plan });
     });
   }
@@ -169,7 +172,13 @@
     var svc = q.get('service'), pkg = q.get('package');
     var map = { 'half-day-shoot': 'half-day-shoot', 'single-day-shoot': 'single-day-shoot', 'multi-day-production': 'multi-day-production', management: 'social-media-management', influencer: 'influencer-management' };
     if (svc && map[svc]) { var box = form.querySelector('input[name="services"][data-slug="' + map[svc] + '"]'); if (box) box.checked = true; }
-    if (pkg) form.querySelector('#f-package').value = pkg;
+    var plans = { t1: 'Tier 1, Reels to Reservations', t2: 'Tier 2, Full Production Retainer', t3: 'Tier 3, Full-Stack Growth' };
+    if (pkg && Object.prototype.hasOwnProperty.call(plans, pkg)) {
+      var plan = plans[pkg] + (q.get('billing') === 'monthly' ? ', month to month' : ', 6-month commitment');
+      form.querySelector('#f-package').value = plan;
+      var picked = document.getElementById('f-picked');
+      if (picked) { picked.textContent = 'You picked ' + plan + '.'; picked.hidden = false; }
+    }
     if (svc === 'management') { var sb = document.getElementById('f-submit'); if (sb) sb.textContent = 'Apply for services'; }
     var started = false;
     form.addEventListener('input', function () { if (!started) { started = true; track('form_start', { form_name: 'inquiry' }); } });
@@ -187,6 +196,7 @@
       var attr = attribution(); for (var k in attr) data['source_' + k] = attr[k];
       data._subject = 'New inquiry: ' + data.name + ' at ' + data.business;
       data._replyto = data.email;
+      if (!data.feel) data.feel = 'Not answered';
       var btn = form.querySelector('[type="submit"]'); btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = 'Sending';
       var done = function () {
         track('generate_lead', { form_name: 'inquiry', services: data.services || 'not chosen', timing: data.timing || '' });

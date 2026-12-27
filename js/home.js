@@ -1,4 +1,4 @@
-/* Home page: turns the testimonials and draws the closing map lines once. The page is complete without it. */
+/* Home page: keeps the menu bar in view, turns the testimonials and draws the closing map lines once. The page is complete without it. */
 (function () {
   'use strict';
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -22,6 +22,12 @@
     window.addEventListener('resize', function () { row.scrollTo({ left: row.clientWidth * at, behavior: 'auto' }); });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; wait(); }, { threshold: 0.3 }).observe(box);
   }
+  /* The menu bar follows the visitor once the first quote button is above the screen */
+  var bar1 = document.querySelector('.site-header'), first = document.querySelector('.hero-film .actions .btn');
+  if (bar1 && first && 'IntersectionObserver' in window) new IntersectionObserver(function (es) {
+    var e = es[es.length - 1], gone = !e.isIntersecting && e.boundingClientRect.bottom <= 0;
+    bar1.classList.toggle('is-following', gone); bar1.classList.toggle('on-film', !gone);
+  }).observe(first);
   var map = document.getElementById('night-map');
   if (!calm && map && 'IntersectionObserver' in window && map.getBoundingClientRect().top > window.innerHeight) {
     map.classList.add('is-waiting');

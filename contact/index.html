@@ -31,7 +31,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preload" href="../fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/site.css?v=ov20261226q">
+<link rel="stylesheet" href="../css/site.css?v=ov20261227q">
 <link rel="alternate" type="application/rss+xml" title="OutVenture Media journal" href="https://outventure.media/journal/feed.xml"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ContactPage", "@id": "https://outventure.media/contact/#webpage", "url": "https://outventure.media/contact/", "name": "Get a Quote for Your Tour or Experience | OutVenture Media", "description": "Tell us about your tour, experience or travel business and what you want guests to feel. We reply within 2 business days with the content we would create for you.", "isPartOf": {"@id": "https://outventure.media/#website"}, "about": {"@id": "https://outventure.media/#organization"}, "inLanguage": "en-US", "dateModified": "2026-12-26"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://outventure.media/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://outventure.media/contact/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happens after I send an inquiry?", "acceptedAnswer": {"@type": "Answer", "text": "We reply within 2 business days. Then we talk through what you run and what you want guests to feel, write a brief and send you a quote."}}, {"@type": "Question", "name": "What should I include in my message?", "acceptedAnswer": {"@type": "Answer", "text": "What you run, where you run it, what you want to make and what you want guests to feel. A rough season or date helps too."}}]}</script>
@@ -43,7 +43,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-W9NB3F43');</script>
 <!-- End Google Tag Manager -->
-<script src="../js/site.js?v=ov20261226q" defer></script>
+<script src="../js/site.js?v=ov20261227q" defer></script>
 </head>
 <body class="page-contact">
 <!-- Google Tag Manager (noscript) -->
@@ -83,19 +83,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <p class="reassure" style="margin-top:32px">No pitch decks. A conversation about your business first.</p>
     </aside>
     <form class="form form-panel" id="inquiry-form" novalidate>
-      <h2 style="font-size:var(--fs-h3);margin-bottom:18px">Inquiry</h2>
+      <h2 style="font-size:var(--fs-h3)">Inquiry</h2>
+      <p class="form-lead">Four quick answers are all we need. The rest is optional.</p>
+      <p class="picked" id="f-picked" hidden></p>
       <div class="row2">
         <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
         <div class="field"><label for="f-business">Business</label><input id="f-business" name="business" autocomplete="organization" required></div>
       </div>
-      <div class="row2">
-        <div class="field"><label for="f-role">Your role</label><input id="f-role" name="role" autocomplete="organization-title" placeholder="Owner, marketing manager"></div>
-        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-      </div>
+      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="f-operate">What you operate, and where</label><input id="f-operate" name="operation" placeholder="Zipline tours in Līhuʻe, Kauaʻi" required></div>
-      <fieldset class="field"><legend>What you want to make</legend><div class="choices"><label><input type="checkbox" name="services" value="Half-day shoot" data-slug="half-day-shoot">Half-day shoot</label><label><input type="checkbox" name="services" value="Single-day shoot" data-slug="single-day-shoot">Single-day shoot</label><label><input type="checkbox" name="services" value="Multi-day production" data-slug="multi-day-production">Multi-day production</label><label><input type="checkbox" name="services" value="Social media management" data-slug="social-media-management">Social media management</label><label><input type="checkbox" name="services" value="Influencer management" data-slug="influencer-management">Influencer management</label><label><input type="checkbox" name="services" value="Not sure" data-slug="not-sure">Not sure</label></div></fieldset>
-      <fieldset class="field"><legend>Approximate timing</legend><div class="choices"><label><input type="radio" name="timing" value="As soon as possible">As soon as possible</label><label><input type="radio" name="timing" value="Next 1 to 3 months">Next 1 to 3 months</label><label><input type="radio" name="timing" value="Later this year">Later this year</label><label><input type="radio" name="timing" value="Just exploring">Just exploring</label></div></fieldset>
-      <div class="field"><label for="f-feel">What do you want guests to feel?</label><textarea id="f-feel" name="feel" required></textarea></div>
+      <fieldset class="field"><legend>What you want to make <span class="opt">(optional)</span></legend><div class="choices"><label><input type="checkbox" name="services" value="Half-day shoot" data-slug="half-day-shoot">Half-day shoot</label><label><input type="checkbox" name="services" value="Single-day shoot" data-slug="single-day-shoot">Single-day shoot</label><label><input type="checkbox" name="services" value="Multi-day production" data-slug="multi-day-production">Multi-day production</label><label><input type="checkbox" name="services" value="Social media management" data-slug="social-media-management">Social media management</label><label><input type="checkbox" name="services" value="Influencer management" data-slug="influencer-management">Influencer management</label><label><input type="checkbox" name="services" value="Not sure" data-slug="not-sure">Not sure</label></div></fieldset>
+      <fieldset class="field"><legend>Approximate timing <span class="opt">(optional)</span></legend><div class="choices"><label><input type="radio" name="timing" value="As soon as possible">As soon as possible</label><label><input type="radio" name="timing" value="Next 1 to 3 months">Next 1 to 3 months</label><label><input type="radio" name="timing" value="In 3 to 6 months">In 3 to 6 months</label><label><input type="radio" name="timing" value="Just exploring">Just exploring</label></div></fieldset>
+      <div class="field"><label for="f-feel">What do you want guests to feel? <span class="opt">(optional)</span></label><textarea id="f-feel" name="feel"></textarea></div>
       <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
       <input type="hidden" name="package" id="f-package" value="">
       <p class="form-error" role="alert"></p>

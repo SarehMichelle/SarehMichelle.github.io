@@ -143,7 +143,18 @@ ul,ol{margin:0;padding:0}
   .nav .btn,.on-film .nav .btn{margin-top:14px;background:var(--terracotta);color:var(--sand)!important}
   .brand img{height:44px}
 }
-@media (max-width:400px){.brand img{height:40px}}
+/* Phones and tablets: the quote button sits beside the menu, so it is always one tap away */
+.bar-cta{display:none}
+@media (max-width:1020px){
+  .bar-cta{display:inline-flex;flex:none;margin-left:auto;min-height:44px;padding:.3em .7em;white-space:nowrap}
+  .menu-toggle{flex:none}
+  .site-header.on-film .bar-cta{display:none}
+}
+@media (max-width:480px){.site-header .wrap{gap:8px}.site-header:not(.on-film) .brand img{height:34px}.bar-cta{padding:.3em .5em}}
+@media (max-width:411px){.on-film .brand img{height:40px}.site-header:not(.on-film) .brand img{height:32px}}
+@media (max-width:389px){.site-header:not(.on-film) .brand img{height:29px}}
+@media (max-width:374px){.site-header:not(.on-film) .brand img{height:27px}}
+@media (max-width:349px){.site-header:not(.on-film) .brand img{height:24px}.bar-cta{padding:.3em .4em;font-size:1rem}}
 
 /* Film hero */
 .hero-film{position:relative;min-height:min(92svh,860px);display:flex;align-items:flex-end;background:var(--forest);color:var(--sand);overflow:hidden;isolation:isolate}
@@ -408,6 +419,11 @@ ul,ol{margin:0;padding:0}
 .form-panel{background:var(--sage-light);border-radius:var(--r-frame);padding:clamp(24px,4vw,44px)}
 .form-actions{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:8px}
 .reassure{font-size:var(--fs-small);color:var(--ink-soft);margin:0}
+/* The form comes first on phones */
+@media (max-width:899px){.contact-aside{order:2}}
+.form-lead{margin:0;color:var(--ink-soft)}
+.picked{margin:0;padding:12px 16px;border-left:4px solid var(--terracotta);background:var(--sand);border-radius:var(--r-control)}
+.picked[hidden]{display:none}
 .contact-aside ul{list-style:none;display:grid;gap:22px}
 .contact-aside .k{display:block;font-size:var(--fs-small);font-weight:600;color:var(--ink-soft);margin-bottom:4px}
 .contact-aside a{font-size:1.1rem;font-weight:540;color:var(--forest)}
