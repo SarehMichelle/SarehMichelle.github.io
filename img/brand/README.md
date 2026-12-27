@@ -10,4 +10,4 @@ The logo here is a stand-in until the final artwork arrives. To swap it, replace
 - ../../apple-touch-icon.png: iPhone home screen
 - ../../og/home.jpg: the picture shown when a page is shared
 
-Two drawings sit inside pages: the O that opens onto a photo (index.html, "o-open") and the ring around the founder photo ("o-ring" on the home and About pages).
+One drawing sits inside a page: the O that opens onto a photo (index.html, "o-open").
