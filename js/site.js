@@ -196,7 +196,6 @@
       var attr = attribution(); for (var k in attr) data['source_' + k] = attr[k];
       data._subject = 'New inquiry: ' + data.name + ' at ' + data.business;
       data._replyto = data.email;
-      if (!data.feel) data.feel = 'Not answered';
       var btn = form.querySelector('[type="submit"]'); btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = 'Sending';
       var done = function () {
         track('generate_lead', { form_name: 'inquiry', services: data.services || 'not chosen', timing: data.timing || '' });
