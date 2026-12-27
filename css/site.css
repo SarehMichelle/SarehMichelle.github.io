@@ -689,3 +689,22 @@ ul,ol{margin:0;padding:0}
 .o-open-art{position:absolute;inset:0;width:100%;height:100%;max-width:none;visibility:hidden}
 .o-open.is-drawn .o-open-art{visibility:visible}
 .o-open.is-drawn.is-open .o-open-art{visibility:hidden}
+
+/* Founder page: Kauaʻi roots, words laid over the coast */
+.roots{position:relative;overflow:hidden;isolation:isolate;background:#26301F;color:var(--sand);display:grid;align-items:end;min-height:min(92vh,900px)}
+.roots>picture{position:absolute;inset:0;z-index:-2}
+.roots>picture img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.roots::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(to right,rgba(28,35,23,.9),rgba(28,35,23,.74) 38%,rgba(28,35,23,0) 74%)}
+.roots .say{width:min(100%,720px);padding:clamp(60px,8vw,120px) var(--gutter) clamp(60px,7vw,110px)}
+@media (min-width:1240px){.roots .say{margin-left:max(0px,calc((100vw - var(--content))/2 - var(--gutter)))}}
+.roots h2{color:var(--sand);font-size:clamp(2.1rem,4.4vw,3.9rem);line-height:1.06;max-width:13ch;margin-bottom:.55em}
+.roots p{max-width:50ch;color:rgba(239,230,214,.92)}
+.roots .lead+p{margin-top:1.1em}
+.roots .links{display:flex;flex-wrap:wrap;gap:14px 32px;margin-top:28px}
+.roots .textlink{color:var(--sand);text-decoration-color:var(--terracotta)}
+@media (max-width:899px){
+  .roots{min-height:0;padding-top:78vw}
+  .roots>picture{bottom:auto;height:125vw}
+  .roots::after{background:linear-gradient(to bottom,rgba(38,48,31,0) 46vw,rgba(38,48,31,.74) 84vw,#26301F 122vw)}
+  .roots .say{width:100%;max-width:640px;margin:0;padding-top:0}
+}
