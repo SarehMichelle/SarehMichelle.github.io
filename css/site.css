@@ -744,4 +744,4 @@ ul,ol{margin:0;padding:0}
 .team--round .face--logo{display:flex;align-items:center;justify-content:center;background:var(--forest)}
 .team--round .face--logo img{width:126px;height:auto}
 /* Prices line up across the three cards */
-@media (min-width:980px){@supports (grid-template-rows:subgrid){.tiers{row-gap:0}.tiers .tier{display:grid;grid-row:span 8;grid-template-rows:subgrid;row-gap:0}.tiers .tier .btn{align-self:end}}}
+@media (min-width:980px){@supports (grid-template-rows:subgrid){.tiers{row-gap:0}.tiers .tier{display:grid;grid-row:span 8;grid-template-rows:subgrid;row-gap:0}.tiers .tier .includes{align-content:start}.tiers .tier .btn{align-self:end}}}
