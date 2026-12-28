@@ -156,7 +156,7 @@
     var svc = q.get('service'), pkg = q.get('package');
     var map = { 'half-day-shoot': 'half-day-shoot', 'single-day-shoot': 'single-day-shoot', 'multi-day-production': 'multi-day-production', management: 'social-media-management', content: 'content-creation', full: 'content-creation,social-media-management', influencer: 'influencer-management' };
     if (svc && Object.prototype.hasOwnProperty.call(map, svc)) map[svc].split(',').forEach(function (s) { var box = form.querySelector('input[name="services"][data-slug="' + s + '"]'); if (box) box.checked = true; });
-    var plans = { management: 'Social media management, from $2,500 a month', full: 'Full service, from $4,500 a month', content: 'Content creation, from $2,500 a month', custom: 'Large operators and destinations, custom quote' };
+    var plans = { management: 'Social media management', full: 'Full service', content: 'Content creation', custom: 'Large operators and destinations, custom quote' };
     if (pkg && Object.prototype.hasOwnProperty.call(plans, pkg)) {
       var plan = plans[pkg];
       form.querySelector('#f-package').value = plan;

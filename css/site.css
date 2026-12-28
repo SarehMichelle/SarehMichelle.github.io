@@ -729,8 +729,7 @@ ul,ol{margin:0;padding:0}
 .packages-line{margin:28px 0 0;font-size:var(--fs-lead);max-width:none}
 .packages-line .textlink{display:inline-block;padding:6px 0;text-wrap:balance}
 
-/* Packages: "From" before a starting price, and the custom quote under the three cards */
-.tier .price .from{font-family:var(--sans);font-size:1.0625rem;font-weight:560;margin-right:2px}
+/* Packages: the custom quote under the three cards */
 .tier--custom{margin-top:clamp(16px,2vw,24px);gap:22px}
 .tier--custom .tier-desc{margin:0;max-width:66ch}
 .tier--custom .btn{align-self:flex-start;margin-top:0;flex:none}
@@ -743,5 +742,16 @@ ul,ol{margin:0;padding:0}
 .team--round .face{display:block;width:168px;height:168px;border-radius:50%;object-fit:cover;margin-bottom:20px}
 .team--round .face--logo{display:flex;align-items:center;justify-content:center;background:var(--forest)}
 .team--round .face--logo img{width:126px;height:auto}
-/* Prices line up across the three cards */
-@media (min-width:980px){@supports (grid-template-rows:subgrid){.tiers{row-gap:0}.tiers .tier{display:grid;grid-row:span 8;grid-template-rows:subgrid;row-gap:0}.tiers .tier .includes{align-content:start}.tiers .tier .btn{align-self:end}}}
+/* Names and lists line up across the three cards */
+@media (min-width:980px){@supports (grid-template-rows:subgrid){.tiers{row-gap:0}.tiers .tier{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0}.tiers .tier .includes{align-content:start}.tiers .tier .btn{align-self:end}}}
+.tiers .tier-desc{margin-bottom:20px}
+.prices-link{margin:26px 0 14px}
+/* Starting prices, on a page of their own */
+.price-list{margin:0;border-top:1px solid var(--line);max-width:860px}
+.price-list>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 32px;padding:22px 0;border-bottom:1px solid var(--line)}
+.price-list dt{flex:1 1 300px;font-family:var(--serif);font-size:var(--fs-h3);line-height:1.25;color:var(--charcoal)}
+.price-list dt span{display:block;margin-top:6px;font-family:var(--sans);font-size:1.0625rem;line-height:1.5;color:var(--ink-soft)}
+.price-list dd{margin:0;font-size:1.75rem;font-weight:500;color:var(--forest);font-variant-numeric:tabular-nums;white-space:nowrap}
+.price-list dd small{font-size:1.0625rem;color:var(--ink-soft);font-weight:400}
+.price-list .word{font-size:1.25rem}
+.price-note{margin:26px 0 0;font-size:var(--fs-lead)}
