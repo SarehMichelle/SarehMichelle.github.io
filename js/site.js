@@ -180,17 +180,27 @@
       if (picked) { picked.textContent = 'You picked ' + plan + '.'; picked.hidden = false; }
     }
     if (svc === 'management') { var sb = document.getElementById('f-submit'); if (sb) sb.textContent = 'Apply for services'; }
+    /* Each missed or mistyped answer says what's wrong, right under its field, and clears once it's fixed */
+    var asks = { name: 'Add your name.', business: 'Add your business name.', email: 'Add your email so we can reply.', operation: 'Add your type of business.', location: 'Add your location.' };
+    var check = function (f) {
+      var v = f.value.trim(), say = !v ? asks[f.name] || 'Add an answer here.' : f.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? 'Check your email. It should look like name@business.com.' : '';
+      var id = f.id + '-error', note = document.getElementById(id);
+      if (!note) { note = document.createElement('p'); note.className = 'field-error'; note.id = id; f.parentNode.appendChild(note); f.setAttribute('aria-describedby', id); }
+      note.textContent = say;
+      f.setAttribute('aria-invalid', say ? 'true' : 'false');
+      return !say;
+    };
+    form.addEventListener('input', function (e) {
+      if (e.target.getAttribute('aria-invalid') !== 'true') return;
+      if (check(e.target) && !form.querySelector('[aria-invalid="true"]')) form.querySelector('.form-error').textContent = '';
+    });
     var started = false;
     form.addEventListener('input', function () { if (!started) { started = true; track('form_start', { form_name: 'inquiry' }); } });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var err = form.querySelector('.form-error'), ok = true;
-      [].forEach.call(form.querySelectorAll('[required]'), function (f) {
-        var bad = !f.value.trim() || (f.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value.trim()));
-        f.setAttribute('aria-invalid', bad ? 'true' : 'false');
-        if (bad && ok) { f.focus(); ok = false; }
-      });
-      if (!ok) { err.textContent = 'Fill in the highlighted fields so we can reply.'; return; }
+      var err = form.querySelector('.form-error'), first = null;
+      [].forEach.call(form.querySelectorAll('[required]'), function (f) { if (!check(f) && !first) first = f; });
+      if (first) { err.textContent = 'This hasn\'t sent yet. Check the answers marked in orange above.'; first.focus(); return; }
       err.textContent = '';
       var data = {}; new FormData(form).forEach(function (v, k) { data[k] = data[k] ? data[k] + ', ' + v : v; });
       var attr = attribution(); for (var k in attr) data['source_' + k] = attr[k];

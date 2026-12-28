@@ -406,7 +406,10 @@ ul,ol{margin:0;padding:0}
 .field ::placeholder{color:var(--ink-soft);opacity:.85}
 .field textarea{min-height:140px;resize:vertical}
 .field input:not([type=checkbox]):not([type=radio]):focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--forest)}
-.field input[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-color:var(--terracotta)}
+.field input:not([type=checkbox]):not([type=radio])[aria-invalid="true"]{border-color:var(--terracotta);box-shadow:0 0 0 1.5px var(--terracotta)}
+.field input{scroll-margin-top:56px}
+.field-error{margin:8px 0 0;padding-left:10px;border-left:4px solid var(--terracotta);font-size:1rem;font-weight:600;line-height:1.35;color:var(--charcoal)}
+.field-error:empty{display:none}
 .form fieldset{border:0;padding:0;margin:0}
 .choices{display:flex;flex-wrap:wrap;gap:10px}
 .choices label{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:var(--r-control);background:var(--sand);border:1.5px solid var(--forest);cursor:pointer;font-weight:500;min-height:44px}
@@ -724,3 +727,7 @@ ul,ol{margin:0;padding:0}
   .roots::after{background:linear-gradient(to bottom,rgba(38,48,31,0) 46vw,rgba(38,48,31,.74) 84vw,#26301F 122vw)}
   .roots .say{width:100%;max-width:640px;margin:0;padding-top:0}
 }
+
+/* Case studies: the way to the monthly packages */
+.packages-line{margin:28px 0 0;font-size:var(--fs-lead);max-width:none}
+.packages-line .textlink{display:inline-block;padding:6px 0}
