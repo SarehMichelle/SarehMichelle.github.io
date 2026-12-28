@@ -53,6 +53,7 @@
 .first .say{padding:clamp(40px,7vw,120px) var(--gutter)}
 .first h2{font-size:var(--big);line-height:1.04;max-width:11ch;margin-bottom:.5em}
 .first p{max-width:42ch}
+.first .btn{margin-top:14px}
 @media (min-width:900px){
   .first{grid-template-columns:minmax(0,54fr) minmax(0,46fr);min-height:min(108vh,1100px)}
   .first picture{align-self:stretch;position:relative;min-height:100%}
@@ -80,7 +81,7 @@
 .svc .go{min-height:44px;padding:.5em 1.15em;font-size:1.0625rem}
 .svc:hover .go{background:var(--charcoal)}
 .go::after{content:"";width:.5em;height:.5em;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin-left:.15em;transition:translate .25s ease}
-.svc:hover .go::after,.tile:hover .go::after,.tile:focus-visible .go::after,.o-open:hover .go::after{translate:4px 0}
+.svc:hover .go::after,.first .go:hover::after,.midday .go:hover::after,.tile:hover .go::after,.tile:focus-visible .go::after,.o-open:hover .go::after{translate:4px 0}
 @media (max-width:480px){.svc{grid-template-columns:52px minmax(0,1fr);gap:0 14px}}
 
 /* On the trail: the founder story, told on the trail */
@@ -98,6 +99,10 @@
 .midday>picture img{object-position:30% 70%}
 .midday .say{padding:clamp(70px,9vw,140px) var(--gutter);margin-left:auto;width:min(100%,1010px)}
 .midday h2{font-size:var(--big);line-height:1.04;max-width:15ch;text-shadow:0 1px 30px rgba(43,49,44,.35)}
+.midday .btn{margin-top:clamp(22px,2.4vw,34px);background:var(--sand);color:var(--forest)}
+.midday .btn:hover{background:var(--sage-light);color:var(--forest)}
+/* wide screens: the words start to the right of the two riders, so the button never covers them */
+@media (min-width:900px){.midday .say{width:auto;margin-left:max(41%,calc(100% - 1010px + var(--gutter)));padding-left:0;padding-right:28px}}
 @media (max-width:899px){.midday{min-height:min(150vw,760px)}.midday>picture img{object-position:50% 50%}.midday .say{padding-top:56px}}
 .mosaic,.halves{--gap:clamp(10px,1.1vw,18px);gap:var(--gap);padding:var(--gap);background:var(--sand)}
 .mosaic{display:grid}
