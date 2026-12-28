@@ -360,9 +360,6 @@ ul,ol{margin:0;padding:0}
 .snap .textlink{font-size:.98rem}
 
 /* Pricing (management retainer, optional) */
-.billing{display:inline-flex;gap:4px;padding:4px;background:var(--sand);border:1px solid var(--line);border-radius:999px;margin-bottom:12px}
-.billing button{font:inherit;font-weight:540;border:0;background:none;color:var(--ink-soft);padding:.55em 1.1em;min-height:42px;border-radius:999px;cursor:pointer}
-.billing button[aria-pressed="true"]{background:var(--forest);color:var(--sand)}
 .billing-note{margin:0 0 28px;color:var(--ink-soft);font-size:var(--fs-small)}
 .tiers{display:grid;gap:clamp(16px,2vw,24px);grid-template-columns:1fr}
 @media (min-width:980px){.tiers{grid-template-columns:repeat(3,1fr)}}
@@ -731,3 +728,18 @@ ul,ol{margin:0;padding:0}
 /* Case studies: the way to the monthly packages */
 .packages-line{margin:28px 0 0;font-size:var(--fs-lead);max-width:none}
 .packages-line .textlink{display:inline-block;padding:6px 0;text-wrap:balance}
+
+/* Packages: "From" before a starting price, and the custom quote under the three cards */
+.tier .price .from{font-family:var(--sans);font-size:1.0625rem;font-weight:560;margin-right:2px}
+.tier--custom{margin-top:clamp(16px,2vw,24px);gap:22px}
+.tier--custom .tier-desc{margin:0;max-width:66ch}
+.tier--custom .btn{align-self:flex-start;margin-top:0;flex:none}
+@media (min-width:980px){.tier--custom{flex-direction:row;align-items:center;justify-content:space-between;gap:48px}.tier--custom .btn{align-self:center}}
+
+/* About: the team, round photos. A new person is one more li */
+.team--round{gap:44px clamp(32px,5vw,72px);grid-template-columns:1fr}
+@media (min-width:700px){.team--round{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}}
+.team--round li{max-width:460px}
+.team--round .face{display:block;width:168px;height:168px;border-radius:50%;object-fit:cover;margin-bottom:20px}
+.team--round .face--logo{display:flex;align-items:center;justify-content:center;background:var(--forest)}
+.team--round .face--logo img{width:126px;height:auto}

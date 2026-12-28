@@ -149,37 +149,21 @@
     });
   }
 
-  /* ---------- Pricing toggle ---------- */
-  var billing = document.querySelector('.billing');
-  if (billing) {
-    billing.addEventListener('click', function (e) {
-      var b = e.target.closest('button[data-plan]'); if (!b) return;
-      var plan = b.getAttribute('data-plan');
-      [].forEach.call(billing.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      [].forEach.call(document.querySelectorAll('[data-price-' + plan + ']'), function (el) { el.textContent = el.getAttribute('data-price-' + plan); });
-      [].forEach.call(document.querySelectorAll('[data-per-' + plan + ']'), function (el) { el.textContent = el.getAttribute('data-per-' + plan); });
-      [].forEach.call(document.querySelectorAll('.tier a[href*="package="]'), function (a) {
-        var h = a.getAttribute('href').replace('&billing=monthly', ''); a.setAttribute('href', plan === 'standard' ? h + '&billing=monthly' : h);
-      });
-      track('pricing_toggle', { billing: plan });
-    });
-  }
-
   /* ---------- Inquiry form: one path, preselected from the page the visitor came from ---------- */
   var form = document.getElementById('inquiry-form');
   if (form) {
     var q = new URLSearchParams(window.location.search);
     var svc = q.get('service'), pkg = q.get('package');
-    var map = { 'half-day-shoot': 'half-day-shoot', 'single-day-shoot': 'single-day-shoot', 'multi-day-production': 'multi-day-production', management: 'social-media-management', influencer: 'influencer-management' };
-    if (svc && map[svc]) { var box = form.querySelector('input[name="services"][data-slug="' + map[svc] + '"]'); if (box) box.checked = true; }
-    var plans = { t1: 'Tier 1, Reels to Reservations', t2: 'Tier 2, Full Production Retainer', t3: 'Tier 3, Full-Stack Growth' };
+    var map = { 'half-day-shoot': 'half-day-shoot', 'single-day-shoot': 'single-day-shoot', 'multi-day-production': 'multi-day-production', management: 'social-media-management', content: 'content-creation', full: 'content-creation,social-media-management', influencer: 'influencer-management' };
+    if (svc && Object.prototype.hasOwnProperty.call(map, svc)) map[svc].split(',').forEach(function (s) { var box = form.querySelector('input[name="services"][data-slug="' + s + '"]'); if (box) box.checked = true; });
+    var plans = { management: 'Social media management, from $2,500 a month', full: 'Full service, from $4,500 a month', content: 'Content creation, from $2,500 a month', custom: 'Large operators and destinations, custom quote' };
     if (pkg && Object.prototype.hasOwnProperty.call(plans, pkg)) {
-      var plan = plans[pkg] + (q.get('billing') === 'monthly' ? ', month to month' : ', 6-month commitment');
+      var plan = plans[pkg];
       form.querySelector('#f-package').value = plan;
       var picked = document.getElementById('f-picked');
       if (picked) { picked.textContent = 'You picked ' + plan + '.'; picked.hidden = false; }
     }
-    if (svc === 'management') { var sb = document.getElementById('f-submit'); if (sb) sb.textContent = 'Apply for services'; }
+    if (svc === 'management' || svc === 'content' || svc === 'full') { var sb = document.getElementById('f-submit'); if (sb) sb.textContent = 'Apply for services'; }
     /* Each missed or mistyped answer says what's wrong, right under its field, and clears once it's fixed */
     var asks = { name: 'Add your name.', business: 'Add your business name.', email: 'Add your email so we can reply.', operation: 'Add your type of business.', location: 'Add your location.' };
     var check = function (f) {
