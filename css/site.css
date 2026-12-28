@@ -730,4 +730,4 @@ ul,ol{margin:0;padding:0}
 
 /* Case studies: the way to the monthly packages */
 .packages-line{margin:28px 0 0;font-size:var(--fs-lead);max-width:none}
-.packages-line .textlink{display:inline-block;padding:6px 0}
+.packages-line .textlink{display:inline-block;padding:6px 0;text-wrap:balance}
