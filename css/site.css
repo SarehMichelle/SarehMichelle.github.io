@@ -133,7 +133,7 @@ ul,ol{margin:0;padding:0}
 .nav .btn:hover{text-decoration:none}
 .menu-toggle{display:none;background:none;border:0;padding:10px;margin-right:-10px;color:var(--forest);font:inherit;font-weight:560;cursor:pointer;min-height:44px}
 .on-film .menu-toggle{color:var(--sand)}
-@media (max-width:1180px){
+@media (max-width:1100px){
   .menu-toggle{display:block}
   .nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--sand);flex-direction:column;align-items:stretch;gap:0;padding:8px var(--gutter) 24px;box-shadow:0 18px 30px -24px rgba(43,41,38,.5)}
   .nav.is-open{display:flex}
@@ -145,7 +145,7 @@ ul,ol{margin:0;padding:0}
 }
 /* Phones and tablets: the quote button sits beside the menu, so it is always one tap away */
 .bar-cta{display:none}
-@media (max-width:1180px){
+@media (max-width:1100px){
   .bar-cta{display:inline-flex;flex:none;margin-left:auto;min-height:44px;padding:.3em .7em;white-space:nowrap}
   .menu-toggle{flex:none}
   .site-header.on-film .bar-cta{display:none}
@@ -758,8 +758,30 @@ ul,ol{margin:0;padding:0}
 .price-list .word{font-size:1.25rem}
 .price-note{margin:26px 0 0;font-size:var(--fs-lead)}
 
-/* Six menu items: a little closer together, each on one line. Below 1180px they move into the Menu button */
-@media (min-width:1181px){.nav{gap:clamp(12px,1.7vw,30px)}.nav a{white-space:nowrap}}
+/* Portfolio in the menu opens onto Gallery and Case studies. Without scripts it opens on hover and focus */
+@media (min-width:1101px){.nav a,.nav-drop{white-space:nowrap}}
+.nav-group{position:relative}
+.nav-drop{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0;border:0;background:none;color:var(--forest);font:inherit;font-weight:520;font-size:.97rem;cursor:pointer}
+.on-film .nav-drop{color:var(--sand)}
+.nav-drop svg{width:11px;height:8px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.nav-group.is-open .nav-drop svg{transform:rotate(180deg)}
+.nav-drop:hover,.nav-group.is-current .nav-drop{text-decoration:underline;text-decoration-color:var(--terracotta);text-decoration-thickness:2.5px;text-underline-offset:6px}
+.on-film .nav-drop:hover{text-decoration-color:var(--sage-light)}
+.nav-label{display:none}
+.site-header .nav-sub a{color:var(--forest)}
+.site-header .nav-sub a:hover,.site-header .nav-sub a[aria-current="page"]{text-decoration-color:var(--terracotta)}
+@media (min-width:1101px){
+  .nav-sub{display:none;position:absolute;left:-20px;top:100%;min-width:176px;padding:8px 0;background:var(--sand);border:1px solid var(--line);border-radius:var(--r-control)}
+  .nav-group.is-open .nav-sub,.nav-group:not(.is-ready):hover .nav-sub,.nav-group:not(.is-ready):focus-within .nav-sub{display:block}
+  .nav-sub a{display:flex;align-items:center;min-height:44px;padding:0 20px}
+}
+@media (max-width:1100px){
+  .nav-drop{display:none}
+  .nav-label{display:block;padding:13px 0 4px;font-size:1.1rem;font-weight:520;color:var(--forest)}
+  .nav-sub{display:grid;margin:0 0 8px;padding-left:18px;border-left:1px solid var(--terracotta)}
+  .nav .nav-sub a{padding:11px 0}
+}
+@media (prefers-reduced-motion:reduce){.nav-drop svg{transition:none}}
 
 /* Portfolio by shoot: rows of photos that share one height. Each figure grows by its own shape, so a row always fills the page.
    To swap a photo, change the file and set flex-grow to its width divided by its height */

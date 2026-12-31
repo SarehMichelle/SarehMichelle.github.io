@@ -31,8 +31,8 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preload" href="./fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./css/site.css?v=ov20261231b">
-<link rel="stylesheet" href="./css/home.css?v=ov20261231b">
+<link rel="stylesheet" href="./css/site.css?v=ov20261231c">
+<link rel="stylesheet" href="./css/home.css?v=ov20261231c">
 <link rel="alternate" type="application/rss+xml" title="OutVenture Media journal" href="https://outventure.media/journal/feed.xml"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://outventure.media/#webpage", "url": "https://outventure.media/", "name": "Adventure Tourism Social Media & Content | OutVenture Media", "description": "Content creation and social media management for tour operators, experiences and travel businesses. Made by a former Kauaʻi guide who knows what guests remember.", "isPartOf": {"@id": "https://outventure.media/#website"}, "about": {"@id": "https://outventure.media/#organization"}, "inLanguage": "en-US", "dateModified": "2026-12-31"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["Organization", "LocalBusiness", "ProfessionalService"], "@id": "https://outventure.media/#organization", "name": "OutVenture Media", "url": "https://outventure.media/", "logo": {"@type": "ImageObject", "url": "https://outventure.media/img/brand/outventure-icon-png-512.png", "width": 512, "height": 512}, "image": "https://outventure.media/og/home.jpg", "description": "OutVenture Media creates video, reels and photos and runs social media for tour operators, experiences and travel businesses. Based on Kauaʻi, Hawaiʻi.", "email": "contact@getgrowing.marketing", "telephone": "+18084827870", "address": {"@type": "PostalAddress", "addressLocality": "Kauaʻi", "addressRegion": "HI", "addressCountry": "US"}, "areaServed": [{"@type": "AdministrativeArea", "name": "Hawaii"}, {"@type": "Place", "name": "Kauaʻi"}, {"@type": "Place", "name": "Oʻahu"}, {"@type": "Place", "name": "Maui"}, {"@type": "Place", "name": "Hawaiʻi Island"}, {"@type": "Country", "name": "United States"}], "founder": {"@id": "https://outventure.media/about/#sareh-michelle"}, "sameAs": ["https://www.instagram.com/outventure.media/", "https://www.linkedin.com/company/getgrowing-marketing/"], "knowsAbout": ["Adventure tourism marketing", "Tour operator marketing", "Content creation", "Video production", "Videography", "Tourism marketing", "Social media marketing", "Short-form video", "Influencer marketing", "Photography"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Half-day video shoot"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Single-day video shoot"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Multi-day video production"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Social media management"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Influencer management"}}], "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": "contact@getgrowing.marketing", "areaServed": "US", "availableLanguage": "en"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://outventure.media/#website", "url": "https://outventure.media/", "name": "OutVenture Media", "publisher": {"@id": "https://outventure.media/#organization"}, "inLanguage": "en-US"}</script>
@@ -44,8 +44,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-W9NB3F43');</script>
 <!-- End Google Tag Manager -->
-<script src="./js/site.js?v=ov20261231b" defer></script>
-<script src="./js/home.js?v=ov20261231b" defer></script>
+<script src="./js/site.js?v=ov20261231c" defer></script>
+<script src="./js/home.js?v=ov20261231c" defer></script>
 </head>
 <body class="page-home">
 <!-- Google Tag Manager (noscript) -->
@@ -58,8 +58,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <a class="btn bar-cta" href="./contact/" data-cta="header-phone">Get a quote</a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" id="site-nav" aria-label="Main">
-<a href="./portfolio/">Portfolio</a>
-<a href="./case-studies/">Case studies</a>
+<div class="nav-group">
+<button class="nav-drop" type="button" aria-expanded="false" aria-controls="nav-portfolio">Portfolio<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.8 6 6.2l4.5-4.4"/></svg></button><span class="nav-label" aria-hidden="true">Portfolio</span>
+<div class="nav-sub" id="nav-portfolio" role="group" aria-label="Portfolio"><a href="./portfolio/">Gallery</a><a href="./portfolio/case-studies/">Case studies</a></div>
+</div>
 <a href="./services/">Services</a>
 <a href="./reels-to-reservations/">Reels to Reservations</a>
 <a href="./about/">About</a>
@@ -128,8 +130,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <a class="btn go" href="./portfolio/" data-cta="home-our-work">See our work</a></div>
   </div>
   <div class="mosaic">
-<a class="tile" href="./case-studies/raft-tour-instagram-reels/" data-type="reels"><img src="./img/day/sea-cave-800.webp" alt="Guests on a raft in silhouette, riding through a dark sea cave toward bright daylight" width="960" height="1200" loading="lazy" decoding="async"><span class="tile-shade" aria-hidden="true"></span><span class="tile-info"><span class="tile-client"><span>Nā Pali Coast raft tour</span></span><span class="tile-campaign">How simple reels reached 9.8M views</span><span class="btn btn--ghost go">Read the case study</span></span></a>
-<a class="tile" href="./case-studies/boat-tour-social-media/" data-type="social"><img src="./img/day/beach-780.webp" alt="A golden beach below dark Nā Pali cliffs, seen from the water" width="960" height="1200" loading="lazy" decoding="async"><span class="tile-shade" aria-hidden="true"></span><span class="tile-info"><span class="tile-client"><span>Nā Pali Coast boat tours</span></span><span class="tile-campaign">421 clicks to the booking site from one reel</span><span class="btn btn--ghost go">Read the case study</span></span></a>
+<a class="tile" href="./portfolio/raft-tour-instagram-reels/" data-type="reels"><img src="./img/day/sea-cave-800.webp" alt="Guests on a raft in silhouette, riding through a dark sea cave toward bright daylight" width="960" height="1200" loading="lazy" decoding="async"><span class="tile-shade" aria-hidden="true"></span><span class="tile-info"><span class="tile-client"><span>Nā Pali Coast raft tour</span></span><span class="tile-campaign">How simple reels reached 9.8M views</span><span class="btn btn--ghost go">Read the case study</span></span></a>
+<a class="tile" href="./portfolio/capt-andys-sailing-adventures/" data-type="social"><img src="./img/day/beach-780.webp" alt="A golden beach below dark Nā Pali cliffs, seen from the water" width="960" height="1200" loading="lazy" decoding="async"><span class="tile-shade" aria-hidden="true"></span><span class="tile-info"><span class="tile-client"><span>Nā Pali Coast boat tours</span></span><span class="tile-campaign">421 clicks to the booking site from one reel</span><span class="btn btn--ghost go">Read the case study</span></span></a>
 <a class="tile" href="./portfolio/outfitters-kauai/" data-type="reels"><img src="./img/day/zipline-rider-960.webp" alt="A zipline guest in a red helmet riding with both arms out above the treetops" width="960" height="1200" loading="lazy" decoding="async"><span class="tile-shade" aria-hidden="true"></span><span class="tile-info"><span class="tile-client"><span>Zipline tour</span></span><span class="tile-campaign">Photos and video from the first look to the landing</span><span class="btn btn--ghost go">See this project</span></span></a>
 <a class="tile" href="./portfolio/hoomalu-ke-kai/" data-type="video series"><img src="./img/day/shore-960x1200.webp" alt="A rocky Kauaʻi shoreline and open ocean under big clouds" width="960" height="1200" loading="lazy" decoding="async"><span class="tile-shade" aria-hidden="true"></span><span class="tile-info"><span class="tile-client"><span>Coral restoration nonprofit</span></span><span class="tile-campaign">Reef stories told by the people doing the work</span><span class="btn btn--ghost go">See this project</span></span></a>
   </div>
@@ -155,7 +157,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <div class="say">
     <h2 id="r2r">How a reel turns into a booking</h2>
     <p class="lead">We build each reel around the one moment a guest would pay to experience, then connect it to the booking path. We call it Reels to Reservations.</p>
-    <div class="actions"><a class="textlink" href="./reels-to-reservations/">How Reels to Reservations works</a><a class="textlink" href="./case-studies/" data-cta="home-cases">See it in our case studies</a><a class="textlink" href="./journal/">Read the journal</a></div>
+    <div class="actions"><a class="textlink" href="./reels-to-reservations/">How Reels to Reservations works</a><a class="textlink" href="./portfolio/case-studies/" data-cta="home-cases">See it in our case studies</a><a class="textlink" href="./journal/">Read the journal</a></div>
   </div>
 </section>
 
@@ -192,7 +194,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </div>
       <div>
         <h2>Explore</h2>
-        <ul><li><a href="./portfolio/">Portfolio</a></li><li><a href="./case-studies/">Case studies</a></li><li><a href="./services/">Services</a></li><li><a href="./reels-to-reservations/">Reels to Reservations</a></li><li><a href="./about/">About</a></li><li><a href="./journal/">Journal</a></li><li><a href="./contact/">Contact</a></li><li><a href="./faq/">FAQ</a></li></ul>
+        <ul><li><a href="./portfolio/">Portfolio gallery</a></li><li><a href="./portfolio/case-studies/">Case studies</a></li><li><a href="./services/">Services</a></li><li><a href="./reels-to-reservations/">Reels to Reservations</a></li><li><a href="./about/">About</a></li><li><a href="./journal/">Journal</a></li><li><a href="./contact/">Contact</a></li><li><a href="./faq/">FAQ</a></li></ul>
       </div>
       <div>
         <h2>Services</h2>
