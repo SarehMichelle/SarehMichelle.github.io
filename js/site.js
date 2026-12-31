@@ -57,6 +57,22 @@
     });
   }
 
+  /* ---------- Portfolio in the menu: opens by click, tap, keyboard, or a mouse resting on it ---------- */
+  [].forEach.call(document.querySelectorAll('.nav-group'), function (g) {
+    var b = g.querySelector('.nav-drop'), timer = null, byMouse = false;
+    if (!b) return;
+    g.classList.add('is-ready');
+    var isOpen = function () { return g.classList.contains('is-open'); };
+    var set = function (on) { window.clearTimeout(timer); g.classList.toggle('is-open', on); b.setAttribute('aria-expanded', on ? 'true' : 'false'); if (!on) byMouse = false; };
+    g.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'mouse') return; window.clearTimeout(timer); if (!isOpen()) { set(true); byMouse = true; } });
+    g.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && byMouse) timer = window.setTimeout(function () { set(false); }, 220); });
+    /* a click while the mouse has it open keeps it open; the next click closes it */
+    b.addEventListener('click', function () { if (isOpen() && byMouse) byMouse = false; else set(!isOpen()); });
+    g.addEventListener('focusout', function (e) { if (e.relatedTarget && !g.contains(e.relatedTarget)) set(false); });
+    document.addEventListener('pointerdown', function (e) { if (isOpen() && !g.contains(e.target)) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) { var back = g.contains(document.activeElement); set(false); if (back) b.focus(); } });
+  });
+
   /* ---------- The O: icons, swell, and the O that opens onto a photo. All of it is visible without this. ---------- */
   if (!reduce && 'IntersectionObserver' in window) {
     var movers = [].slice.call(document.querySelectorAll('.icon, .swell'));
