@@ -813,8 +813,9 @@ ul,ol{margin:0;padding:0}
 .clip-toggle:hover{background:var(--charcoal)}
 @media (max-width:699px){
   .shoot-row{flex-wrap:wrap}
-  .shoot-row .is-wide{flex:1 1 100%}
-  .shoot-row .is-tall{flex:1 1 calc(50% - 4px)}
+  .shoot-row figure{flex-grow:1!important}/* a photo alone on its line still fills it */
+  .shoot-row .is-wide{flex-basis:100%}
+  .shoot-row .is-tall{flex-basis:calc(50% - 4px)}
   .shoot-row .is-tall img,.shoot-row .is-tall video{aspect-ratio:4/5}
   .shoot-row--reels .is-tall img{aspect-ratio:3/5}
 }
