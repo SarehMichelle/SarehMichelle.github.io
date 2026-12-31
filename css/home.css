@@ -99,8 +99,9 @@
 .midday>picture img{object-position:30% 70%}
 .midday .say{padding:clamp(70px,9vw,140px) var(--gutter);margin-left:auto;width:min(100%,1010px)}
 .midday h2{font-size:var(--big);line-height:1.04;max-width:15ch;text-shadow:0 1px 30px rgba(43,49,44,.35)}
-.midday .btn{margin-top:clamp(22px,2.4vw,34px);background:var(--sand);color:var(--forest)}
-.midday .btn:hover{background:var(--sage-light);color:var(--forest)}
+.midday .say{display:flex;flex-direction:column;align-items:flex-start}
+.midday .btn{align-self:flex-end;margin-top:clamp(22px,2.4vw,34px)}
+.midday .btn:hover,.midday .btn:focus-visible{background:var(--sand);color:var(--forest)}
 /* wide screens: the words start to the right of the two riders, so the button never covers them */
 @media (min-width:900px){.midday .say{width:auto;margin-left:max(41%,calc(100% - 1010px + var(--gutter)));padding-left:0;padding-right:28px}}
 @media (max-width:899px){.midday{min-height:min(150vw,760px)}.midday>picture img{object-position:50% 50%}.midday .say{padding-top:56px}}
