@@ -760,6 +760,8 @@ ul,ol{margin:0;padding:0}
 
 /* Portfolio in the menu opens onto Gallery and Case studies. Without scripts it opens on hover and focus */
 @media (min-width:1101px){.nav a,.nav-drop{white-space:nowrap}}
+/* Small laptops: three social icons need a tighter menu so nothing is squeezed */
+@media (min-width:1101px) and (max-width:1180px){.nav{gap:16px}.nav .socials{gap:0}}
 .nav-group{position:relative}
 .nav-drop{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0;border:0;background:none;color:var(--forest);font:inherit;font-weight:520;font-size:.97rem;cursor:pointer}
 .on-film .nav-drop{color:var(--sand)}
